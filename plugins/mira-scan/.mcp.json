@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "guard": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/lib/cli.js", "mcp", "--managed-by", "mira-scan-ide"]
+    }
+  }
+}

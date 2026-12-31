@@ -1,0 +1,8 @@
+{
+  "name": "mira-scan",
+  "version": "0.1.2",
+  "description": "Warns you before Claude Code uses an MCP server whose tools changed, and scans your MCP servers with Mira Scan. Installs Mira Scan for itself on first use.",
+  "author": { "name": "Mira Tools" },
+  "license": "Apache-2.0",
+  "keywords": ["mcp", "security", "scanner"]
+}

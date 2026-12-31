@@ -1,0 +1,12 @@
+{
+  "name": "mira-tools",
+  "description": "Mira security tools for MCP servers.",
+  "owner": { "name": "Mira Tools" },
+  "plugins": [
+    {
+      "name": "mira-scan",
+      "source": "./plugins/mira-scan",
+      "description": "Warns you before an AI tool uses an MCP server whose tools changed, and scans the MCP servers you have installed with Mira Scan."
+    }
+  ]
+}
