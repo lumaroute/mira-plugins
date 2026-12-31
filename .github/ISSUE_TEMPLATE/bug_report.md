@@ -1,19 +1,29 @@
 ---
 name: Bug report
-about: Something does not work as described
+about: Report something that does not work as documented
 labels: bug
 ---
 
-**What happened**
+## Description
 
-**What you expected**
+<!-- What happened? -->
 
-**Steps to repeat**
+## Expected behavior
 
-**Versions**
+<!-- What did you expect to happen? -->
+
+## Steps to reproduce
+
+1.
+2.
+3.
+
+## Environment
+
 - Plugin version (`plugins/mira-scan/.claude-plugin/plugin.json`):
-- Mira Scan (`mira-scan --version`):
-- Claude Code (`claude --version`) and permission mode (default, auto, bypass):
-- OS and Node (`node --version`):
+- Mira Scan version (`mira-scan --version`):
+- Claude Code version (`claude --version`):
+- Permission mode (default, auto or bypass):
+- OS and Node version (`node --version`):
 
-Do not paste tokens, keys or the contents of a tool description you do not trust. For a security problem, see SECURITY.md instead.
+<!-- Do not paste tokens, keys or tool descriptions from a server you do not trust. Report security problems as described in SECURITY.md. -->
