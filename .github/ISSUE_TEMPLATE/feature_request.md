@@ -1,11 +1,17 @@
 ---
 name: Feature request
-about: An idea for the plugin
+about: Propose a new feature or a change in behavior
 labels: enhancement
 ---
 
-**What you want to do**
+## Problem
 
-**What happens today**
+<!-- What are you trying to do, and what stops you today? -->
 
-**Why it matters**
+## Proposed solution
+
+<!-- What should the plugin do? -->
+
+## Alternatives considered
+
+<!-- Other approaches you tried or thought about. -->

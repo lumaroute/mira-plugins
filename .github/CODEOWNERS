@@ -1,5 +1,1 @@
-# Every change needs a maintainer's review. The plugin bundle and the CI files are the ones that matter most:
-# what is committed in plugins/ is what Claude Code runs on a user's computer.
-*                       @lumaroute/maintainers
-/plugins/               @lumaroute/maintainers
-/.github/               @lumaroute/maintainers
+*       @lumaroute/maintainers

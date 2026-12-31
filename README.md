@@ -1,82 +1,92 @@
-# Mira plugins
+<h1 align="center"><img width="35" height="35" alt="Mira Scan logo" src="assets/logo.svg" /><br />Mira Scan plugins</h1>
+<h3 align="center">
+  Know when an MCP server changes<br />before your AI coding tool uses it
+</h3>
 
-Plugins that bring [Mira Scan](https://mira.lumaroute.com) into your AI coding tools. Today: **Mira Scan for Claude Code** (`plugins/mira-scan`). The same source also installs hooks for Cursor and Kiro (`packages/mira-scan-ide`). More tools will get their own folder under `plugins/`.
+<p align="center">
+  <a href="https://www.npmjs.com/package/@mira-tools/scan"><img src="https://img.shields.io/npm/v/@mira-tools/scan?color=6B3FD0&label=mira-scan" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@mira-tools/scan"><img src="https://img.shields.io/npm/dm/@mira-tools/scan?color=8D30FF&label=npm" alt="npm downloads per month"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumaroute/mira-plugins?color=FF2B6E" alt="License"></a>
+  <a href="https://github.com/lumaroute/mira-plugins/stargazers"><img src="https://img.shields.io/github/stars/lumaroute/mira-plugins?color=0368FF" alt="GitHub stars"></a>
+</p>
 
-## Mira Scan for Claude Code
-
-A Claude Code plugin that warns you before Claude uses an MCP server whose tools changed, and scans the MCP servers you have installed with [Mira Scan](https://mira.lumaroute.com).
-
-An MCP server can change its tool names, descriptions and instructions at any time. A description is text that your AI model reads and obeys. This plugin remembers the tool list you accepted for each server, and asks you before a call when the list is different.
-
-## Install
-
-In Claude Code:
-
-```
+```sh
+# Claude Code
 /plugin marketplace add lumaroute/mira-plugins
 /plugin install mira-scan@mira-tools
 ```
 
-Or in a terminal:
+## Table of Contents
+
+1. [Why Mira Scan?](#why-mira-scan)
+2. [🍦 Platforms](#-platforms)
+3. [🔔 How the warning works](#-how-the-warning-works)
+4. [🔎 Mira Scan](#-mira-scan)
+5. [👩🏻‍⚖️ License](#-license)
+6. [💎 Contribute](#-contribute)
+
+## Why Mira Scan?
+
+An MCP server can change its tool names, descriptions and instructions at any time. Your AI model reads that text and follows it.
+
+-   **Change alerts:** Remembers the tool list you accepted for each server and asks before a call when it differs.
+-   **Automatic scans:** Scans every server in your config files and installed plugins with [Mira Scan](https://mira.lumaroute.com).
+-   **You decide:** Results say what changed, since when and what was found. Accepting is always your call.
+-   **No setup:** Installs Mira Scan for you, with no admin rights and nothing global.
+
+## 🍦 Platforms
+
+### Claude Code
+
+```sh
+/plugin marketplace add lumaroute/mira-plugins
+/plugin install mira-scan@mira-tools
+```
+
+Or from a terminal:
 
 ```sh
 claude plugin marketplace add lumaroute/mira-plugins
 claude plugin install mira-scan@mira-tools
 ```
 
-Mira Scan itself is installed by the plugin at the next session start, in the background, into its own data folder (`npm install --prefix`, no admin rights, nothing global). If you already have `mira-scan` on your `PATH`, or `MIRA_SCAN_BIN` set, that one is used and nothing is installed. The install takes about a minute: if the first session says a server was not scanned, start a new session or call the server again.
+Requires [Node 22.13 or newer](https://nodejs.org/en/download) with `npm` on your `PATH`.
 
-### Requirements
+To remove it: `claude plugin uninstall mira-scan@mira-tools`.
 
-You need **Node 22.13 or newer** with `npm` on your `PATH`. Check with `node --version`.
+### Cursor and Kiro
 
-On Linux, do not take Node from the system package (`apt install nodejs` gives Node 18 on Ubuntu 24.04, and sometimes no `npm`). Install it with [nvm](https://github.com/nvm-sh/nvm) (`nvm install 22`, no `sudo`) or from [nodejs.org](https://nodejs.org/en/download), then open a new terminal.
+The same source ships hooks for Cursor and Kiro. See [`packages/mira-scan-ide`](packages/mira-scan-ide/README.md).
 
-## What it adds
+More tools get their own folder under `plugins/`.
+
+## 🔔 How the warning works
 
 | Part | What it does |
 |---|---|
-| Hook before each MCP tool call | Reads the server's tool list (it never calls a tool) and compares it with the version you accepted. Same list: silent. Changed, or Mira Scan found problems: you are asked first. |
-| Hook after each call | Records whether you went ahead. |
-| Hook at session start | Installs Mira Scan if it is missing. Refreshes tool lists in the background. |
-| MCP server `guard` | Two tools, `guard_status` (read only) and `guard_decide`, so you can answer inside Claude Code. |
+| Before each MCP tool call | Reads the server's tool list and compares it with the version you accepted. Same list: silent. Changed, or problems found: you are asked first. |
+| After each call | Records whether you went ahead. |
+| At session start | Installs Mira Scan if it is missing and refreshes tool lists in the background. |
+| `guard` MCP server | `guard_status` and `guard_decide`, so you can answer inside Claude Code. |
 
-The first call to a server in your own config files, or in a plugin you installed, reads its tool list and scans it by itself. A clean first scan sets the baseline. Any other result sets none: only you can accept it. The warning never says a server is safe. It says what changed and since when, and what Mira Scan found. You decide.
+A clean first scan sets the baseline for a server. Any other result sets none, and only you can accept it. The plugin never calls a tool to read a list.
 
-### Auto mode and bypass mode
+In Claude Code's auto and bypass modes, the plugin stops the call and tells you, so the decision stays with you. You answer in a form or with a terminal command.
 
-In Claude Code's auto mode, Claude's own classifier answers a question before you see it. In bypass mode no question is shown. In both, Claude would be deciding for you, so the plugin stops the call instead, and tells Claude to tell you. You answer in a form that Claude cannot answer, or with a terminal command.
+State is kept in `~/.mira-scan/mira-scan.db`, shared with the Mira Scan command line tool. What is stored and what the plugin does not protect against: [`packages/mira-scan-ide/README.md`](packages/mira-scan-ide/README.md).
 
-## Things to know
+## 🔎 Mira Scan
 
-- **The hook needs `node` on your `PATH`.** If it cannot run, Claude Code stops the MCP call instead of letting it through. To remove the plugin, run `claude plugin uninstall mira-scan@mira-tools`.
-- **The plugin version asks for a matching Mira Scan.** A new plugin version installs a newer Mira Scan on the next session start.
-- **Servers of other plugins** are found in the plugin's own files and named the way Claude Code names them (`plugin_<plugin>_<server>`). Servers that are not in any file this plugin reads (a connector, for example) are asked about once per session.
-- **State** is kept in `~/.mira-scan/mira-scan.db`, shared with the Mira Scan command line tool.
+The scanner is installed from npm as [`@mira-tools/scan`](https://www.npmjs.com/package/@mira-tools/scan) (command `mira-scan`), with a command line tool, a dashboard and CI checks. If `mira-scan` is already on your `PATH`, or `MIRA_SCAN_BIN` is set, the plugin uses that one.
 
-How the warnings work, what is stored, and what this does not protect against: [`packages/mira-scan-ide/README.md`](packages/mira-scan-ide/README.md).
+[Explore Mira Scan](https://mira.lumaroute.com)
 
-## Mira Scan
+## 👩🏻‍⚖️ License
 
-The scanner is a separate product, installed from npm as [`@mira-tools/scan`](https://www.npmjs.com/package/@mira-tools/scan) (command `mira-scan`). Its command line tool, dashboard and GitHub Action are under Apache-2.0. Its compiled engine is free to use and to pass on unchanged, under its own licence in the package.
+-   The plugins are Apache-2.0 licensed.
+-   The Mira Scan engine is free to use and to pass on unchanged, under the licence in its package.
 
-## Development
+## 💎 Contribute
 
-```sh
-npm run setup                  # installs the package's dependencies
-npm install -g @mira-tools/scan   # the end-to-end tests run the real mira-scan command
-export MIRA_SCAN_MIGRATIONS="$(npm root -g)/@mira-tools/scan/dist/storage/migrations"
-npm run build                  # type-check and compile the package
-npm test                       # unit and end-to-end tests
-npm run build:plugin           # rebuild plugins/mira-scan/lib/cli.js
-```
-
-Claude Code installs straight from this repository and runs no build step, so commit the rebuilt `plugins/mira-scan/lib/cli.js` with any source change. CI fails when it is out of date. Raise `version` in `plugins/mira-scan/.claude-plugin/plugin.json` and `SCAN_RANGE` in `packages/mira-scan-ide/src/bootstrap.ts` together.
-
-Validate the marketplace with `claude plugin validate .`.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see [SECURITY.md](SECURITY.md).
-
-## License
-
-Apache-2.0. See [LICENSE](LICENSE).
+-   Want to contribute? Our [contributing guide](CONTRIBUTING.md) has you covered.
+-   To report a security problem, see [SECURITY.md](SECURITY.md).
