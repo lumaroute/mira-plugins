@@ -7,7 +7,7 @@ import * as path from "path";
 
 export const SCAN_PACKAGE = "@mira-tools/scan";
 /** The Mira Scan versions this plugin was tested with. A new minor of the plugin moves this. */
-export const SCAN_RANGE = "~0.1.1";
+export const SCAN_RANGE = "~0.1.2";
 const LOCK_STALE_MS = 10 * 60_000;
 
 export const onPath = (name: string, env: NodeJS.ProcessEnv = process.env): boolean => {
@@ -39,7 +39,7 @@ export function localScanEntry(env: NodeJS.ProcessEnv = process.env): string | n
   }
 }
 
-/** "0.1.7" fits "~0.1.1": same major and minor, patch the same or newer. */
+/** "0.1.7" fits "~0.1.2": same major and minor, patch the same or newer. */
 export function fitsRange(version: string, range: string = SCAN_RANGE): boolean {
   const v = /^(\d+)\.(\d+)\.(\d+)/.exec(version), r = /^~(\d+)\.(\d+)\.(\d+)$/.exec(range);
   return !!v && !!r && v[1] === r[1] && v[2] === r[2] && Number(v[3]) >= Number(r[3]);

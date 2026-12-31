@@ -29,9 +29,9 @@ afterEach(() => fs.rmSync(root, { recursive: true, force: true }));
 
 describe("fitsRange", () => {
   it("accepts the same minor with the same or a newer patch, and nothing else", () => {
-    expect(SCAN_RANGE).toBe("~0.1.1");
-    expect(fitsRange("0.1.1")).toBe(true);
-    expect(fitsRange("0.1.0")).toBe(false);
+    expect(SCAN_RANGE).toBe("~0.1.2");
+    expect(fitsRange("0.1.2")).toBe(true);
+    expect(fitsRange("0.1.1")).toBe(false);
     expect(fitsRange("0.1.9")).toBe(true);
     expect(fitsRange("0.2.0")).toBe(false);
     expect(fitsRange("1.1.0")).toBe(false);
@@ -53,7 +53,7 @@ describe("ensureScan", () => {
     const r = ensureScan(deps(env()));
     expect(r.action).toBe("installing");
     expect(r.message).toMatch(/Installing it for this plugin in the background/);
-    expect(started).toEqual([{ dir: path.join(data, "cli"), spec: "@mira-tools/scan@~0.1.1" }]);
+    expect(started).toEqual([{ dir: path.join(data, "cli"), spec: "@mira-tools/scan@~0.1.2" }]);
   });
 
   it("does not start a second install while one is running, and retries after a stale lock", () => {
@@ -80,7 +80,7 @@ describe("ensureScan", () => {
 
 describe("which Mira Scan the plugin runs", () => {
   it("prefers MIRA_SCAN_BIN, then the PATH, then its own copy", () => {
-    const entry = fakeLocalScan("0.1.1");
+    const entry = fakeLocalScan("0.1.2");
     expect(localScanEntry(env())).toBe(entry);
     expect(cliCommand(env({ MIRA_SCAN_BIN: "/x/mine" }))).toEqual({ command: "/x/mine", prefix: [] });
     expect(cliCommand(env())).toEqual({ command: process.execPath, prefix: [entry] });
