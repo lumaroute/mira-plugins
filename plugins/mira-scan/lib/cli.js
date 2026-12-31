@@ -89,7 +89,7 @@ var init_bootstrap = __esm({
     fs = __toESM(require("fs"));
     path = __toESM(require("path"));
     SCAN_PACKAGE = "@mira-tools/scan";
-    SCAN_RANGE = "~0.1.1";
+    SCAN_RANGE = "~0.1.2";
     LOCK_STALE_MS = 10 * 6e4;
     onPath = (name, env = process.env) => {
       const exts = process.platform === "win32" ? [".exe", ".com"] : [""];
